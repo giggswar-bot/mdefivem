@@ -1,0 +1,198 @@
+# ====================================================
+# DOJRP-Style Roleplay Server Recipe for txAdmin
+# ESX Framework | MDT | No Whitelist | Criminal RP
+# Balanced Economy | Starter SQL + Loadouts | Fuel System
+# ====================================================
+
+name: "DOJRP-Style Roleplay Server"
+version: "1.7.1"
+author: "YourCommunityName"
+
+tasks:
+
+  # ------------------------
+  # Framework (ESX)
+  # ------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/es_extended
+    ref: legacy
+    dest: ./resources/[core]/es_extended
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_menu_default
+    ref: master
+    dest: ./resources/[esx]/esx_menu_default
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_menu_list
+    ref: master
+    dest: ./resources/[esx]/esx_menu_list
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_menu_dialog
+    ref: master
+    dest: ./resources/[esx]/esx_menu_dialog
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_identity
+    ref: master
+    dest: ./resources/[esx]/esx_identity
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_skin
+    ref: master
+    dest: ./resources/[esx]/esx_skin
+
+  - action: download_github
+    src: https://github.com/esx-framework/skinchanger
+    ref: master
+    dest: ./resources/[esx]/skinchanger
+
+  # ------------------------
+  # Jobs
+  # ------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/esx_policejob
+    ref: master
+    dest: ./resources/[jobs]/esx_policejob
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_ambulancejob
+    ref: master
+    dest: ./resources/[jobs]/esx_ambulancejob
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_mechanicjob
+    ref: master
+    dest: ./resources/[jobs]/esx_mechanicjob
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_taxijob
+    ref: master
+    dest: ./resources/[jobs]/esx_taxijob
+
+  # ------------------------
+  # MDT / Police Tools
+  # ------------------------
+  - action: download_github
+    src: https://github.com/Nathan8391/esx_mdt
+    ref: master
+    dest: ./resources/[police]/esx_mdt
+
+  - action: download_github
+    src: https://github.com/plunkettscott/gcphone
+    ref: master
+    dest: ./resources/[addons]/gcphone
+
+  # ------------------------
+  # Criminal RP
+  # ------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/esx_drugs
+    ref: master
+    dest: ./resources/[criminal]/esx_drugs
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_holdup
+    ref: master
+    dest: ./resources/[criminal]/esx_holdup
+
+  # ------------------------
+  # Economy
+  # ------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/esx_shops
+    ref: master
+    dest: ./resources/[esx]/esx_shops
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_vehicleshop
+    ref: master
+    dest: ./resources/[esx]/esx_vehicleshop
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_billing
+    ref: master
+    dest: ./resources/[esx]/esx_billing
+
+  # ------------------------
+  # Fuel System
+  # ------------------------
+  - action: download_github
+    src: https://github.com/LegacyFuel/fuel
+    ref: master
+    dest: ./resources/[vehicles]/LegacyFuel
+
+  - action: write_file
+    path: resources/[vehicles]/LegacyFuel/config.lua
+    data: |
+      Config = {}
+
+      Config.FuelUsage = {
+        [0.0] = 1.0,
+        [0.3] = 2.0,
+        [0.6] = 3.5,
+        [1.0] = 5.0
+      }
+
+      Config.GasStations = {
+        vector3(49.4187, 2778.793, 58.043), 
+        vector3(263.894, 2606.463, 44.983), 
+        vector3(1039.958, 2671.134, 39.550)
+      }
+
+      Config.CostPerLiter = 3
+      Config.UseESX = true
+      Config.Account = 'money'
+
+  # ------------------------
+  # Database Seed (Starter SQL)
+  # ------------------------
+  - action: write_file
+    path: starter_data.sql
+    data: |
+      -- DOJRP-Style Starter SQL Data
+
+      INSERT INTO jobs (name, label) VALUES
+        ('unemployed', 'Unemployed'),
+        ('police', 'Police'),
+        ('ambulance', 'EMS'),
+        ('mechanic', 'Mechanic'),
+        ('taxi', 'Taxi');
+
+  # ------------------------
+  # Server Config
+  # ------------------------
+  - action: append_file
+    path: server.cfg
+    data: |
+      # Core
+      ensure es_extended
+      ensure esx_menu_default
+      ensure esx_menu_list
+      ensure esx_menu_dialog
+      ensure esx_identity
+      ensure esx_skin
+      ensure skinchanger
+
+      # Jobs
+      ensure esx_policejob
+      ensure esx_ambulancejob
+      ensure esx_mechanicjob
+      ensure esx_taxijob
+
+      # MDT / Phone
+      ensure esx_mdt
+      ensure gcphone
+
+      # Criminal RP
+      ensure esx_drugs
+      ensure esx_holdup
+
+      # Economy
+      ensure esx_shops
+      ensure esx_vehicleshop
+      ensure esx_billing
+
+      # Vehicles
+      ensure LegacyFuel
